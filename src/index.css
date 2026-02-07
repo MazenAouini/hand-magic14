@@ -1,0 +1,179 @@
+:root {
+  /* Elegant Minimalist Palette - Beige & Coffee */
+  --color-primary: #9C8470;
+  /* Warm Coffee / Darker Beige */
+  --color-primary-dark: #6D5B4D;
+  --color-secondary: #DAD1C1;
+  /* Medium Beige */
+  --color-accent: #E8D5C4;
+  /* Soft Sand */
+
+  --color-background: #F9F7F2;
+  /* Light Cream/Beige */
+  --color-surface: #FFFFFF;
+
+  --color-text-main: #2C2621;
+  /* Deep Espresso */
+  --color-text-light: #7D756D;
+  /* Muted Mocha */
+  --color-white: #FFFFFF;
+
+  /* Gradients */
+  --gradient-gold: linear-gradient(135deg, #C5B4A5 0%, #E8D5C4 100%);
+  --gradient-bg: linear-gradient(180deg, #F9F7F2 0%, #FFFFFF 100%);
+
+  /* Admin Palette */
+  --admin-bg: #F4F2EE;
+  --admin-sidebar: #2C2621;
+  --admin-sidebar-text: #F9F7F2;
+  --admin-accent: #9C8470;
+
+  /* Fonts - Modern Premium Pairing */
+  --font-heading: 'Cormorant Garamond', serif;
+  --font-body: 'Outfit', sans-serif;
+  --font-main: var(--font-body);
+
+  /* Effects */
+  --shadow-sm: 0 4px 12px rgba(44, 38, 33, 0.04);
+  --shadow-md: 0 12px 32px rgba(44, 38, 33, 0.08);
+  --shadow-lg: 0 24px 64px rgba(44, 38, 33, 0.12);
+
+  --glass-bg: rgba(255, 255, 255, 0.8);
+  --glass-border: 1px solid rgba(156, 132, 112, 0.1);
+
+  --radius-xl: 40px;
+  --radius-lg: 24px;
+  --radius-md: 12px;
+  --radius-sm: 6px;
+  --radius-pill: 100px;
+
+  /* Transitions */
+  --transition-fast: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-normal: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow: 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+
+  --sidebar-width: 280px;
+}
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Outfit:wght@300;400;500;600;700&display=swap');
+
+body {
+  font-family: var(--font-body);
+  background: var(--color-background);
+  color: var(--color-text-main);
+  margin: 0;
+  padding: 0;
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+.container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 40px;
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding: 0 20px;
+  }
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  color: var(--color-text-main);
+  margin-top: 0;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+
+h1 {
+  font-size: 5rem;
+  font-weight: 700;
+}
+
+h2 {
+  font-size: 3.5rem;
+}
+
+h3 {
+  font-size: 2.5rem;
+}
+
+@media (max-width: 768px) {
+  h1 {
+    font-size: 3rem;
+  }
+
+  h2 {
+    font-size: 2.25rem;
+  }
+
+  h3 {
+    font-size: 1.75rem;
+  }
+}
+
+button {
+  cursor: pointer;
+  font-family: inherit;
+  border: none;
+  background: none;
+  transition: all var(--transition-fast);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* Glassmorphism Utility */
+.glass-panel {
+  background: var(--glass-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: var(--glass-border);
+  box-shadow: var(--shadow-sm);
+}
+
+/* Links */
+a {
+  text-decoration: none;
+  color: inherit;
+  transition: all var(--transition-fast);
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateX(-20px);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+.fade-in {
+  animation: fadeIn 0.8s ease-out forwards;
+}
